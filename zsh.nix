@@ -2,6 +2,7 @@
 
 {
   programs.zsh = {
+    defaultKeymap = "emacs";
     enableCompletion = true;
     autocd = true;
 
@@ -27,33 +28,38 @@
     };
 
     initContent = ''
-      PROMPT='%F{green}%~%f %(?.$.%F{red}$%f) '
+      if [[ $TERM == "dumb" ]]; then
+        unsetopt zle
+        PS1='$ '
+      else
+        PROMPT='%F{green}%~%f %(?.$.%F{red}$%f) '
 
-      zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
-      zstyle ':completion:*' menu select
-      zstyle ':completion:*' matcher-list 'm:{a-z-A-Z}={A-Z-a-z}'
+        zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
+        zstyle ':completion:*' menu select
+        zstyle ':completion:*' matcher-list 'm:{a-z-A-Z}={A-Z-a-z}'
 
-      autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
-      zle -N up-line-or-beginning-search
-      zle -N down-line-or-beginning-search
+        autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+        zle -N up-line-or-beginning-search
+        zle -N down-line-or-beginning-search
 
-      zmodload zsh/terminfo 2>/dev/null || true
+        zmodload zsh/terminfo 2>/dev/null || true
 
-      [[ -n "$terminfo[kcuu1]" ]] && bindkey "$terminfo[kcuu1]" up-line-or-beginning-search
-      [[ -n "$terminfo[kcud1]" ]] && bindkey "$terminfo[kcud1]" down-line-or-beginning-search
-      [[ -n "$terminfo[khome]" ]] && bindkey "$terminfo[khome]" beginning-of-line
-      [[ -n "$terminfo[kend]" ]]  && bindkey "$terminfo[kend]"  end-of-line
-      [[ -n "$terminfo[kpp]" ]]   && bindkey "$terminfo[kpp]"   up-line-or-history
-      [[ -n "$terminfo[knp]" ]]   && bindkey "$terminfo[knp]"   down-line-or-history
+        [[ -n "$terminfo[kcuu1]" ]] && bindkey "$terminfo[kcuu1]" up-line-or-beginning-search
+        [[ -n "$terminfo[kcud1]" ]] && bindkey "$terminfo[kcud1]" down-line-or-beginning-search
+        [[ -n "$terminfo[khome]" ]] && bindkey "$terminfo[khome]" beginning-of-line
+        [[ -n "$terminfo[kend]" ]]  && bindkey "$terminfo[kend]"  end-of-line
+        [[ -n "$terminfo[kpp]" ]]   && bindkey "$terminfo[kpp]"   up-line-or-history
+        [[ -n "$terminfo[knp]" ]]   && bindkey "$terminfo[knp]"   down-line-or-history
 
-      bindkey '^[[A' up-line-or-beginning-search
-      bindkey '^[[B' down-line-or-beginning-search
-      bindkey '^[[H' beginning-of-line
-      bindkey '^[[F' end-of-line
-      bindkey '^[[5~' up-line-or-history
-      bindkey '^[[6~' down-line-or-history
-      bindkey '^[OH' beginning-of-line
-      bindkey '^[OF' end-of-line
+        bindkey '^[[A' up-line-or-beginning-search
+        bindkey '^[[B' down-line-or-beginning-search
+        bindkey '^[[H' beginning-of-line
+        bindkey '^[[F' end-of-line
+        bindkey '^[[5~' up-line-or-history
+        bindkey '^[[6~' down-line-or-history
+        bindkey '^[OH' beginning-of-line
+        bindkey '^[OF' end-of-line
+      fi
 
       pbcopy() { printf "\033]52;c;$(base64 | tr -d '\n')\a"; }
     '';
