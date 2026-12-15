@@ -25,6 +25,7 @@
         modules = [
           ./dconf.nix
           ./dircolors.nix
+          ./emacs.nix
           ./git.nix
           ./git-credential-keepassxc.nix
           ./gtk.nix

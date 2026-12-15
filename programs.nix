@@ -1,6 +1,7 @@
 {
   programs = {
     dircolors.enable = true;
+    emacs.enable = true;
     gcc.enable = true;
     git.enable = true;
     git-credential-keepassxc.enable = true;
