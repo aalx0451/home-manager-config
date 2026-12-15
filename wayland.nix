@@ -6,7 +6,7 @@
 }:
 
 let
-  mod = "Mod1";
+  mod = "Mod4";
 
   lockAndSleep = pkgs.writeShellScript "sway-lock-and-sleep" ''
     ${pkgs.swayidle}/bin/swayidle -w \
