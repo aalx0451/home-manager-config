@@ -2,6 +2,8 @@
   programs.git = {
     ignores = [
       "*~"
+      "#*#"
+      ".#*"
       "*.swp"
     ];
 
