@@ -10,8 +10,6 @@
     with pkgs;
     [
       brightnessctl
-      dua
-      file
       firefox
       fractal
       grim
@@ -22,7 +20,6 @@
       swayidle
       swaylock
       vim
-      wireguard-tools
       wl-clipboard
       wmenu
     ]
