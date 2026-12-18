@@ -55,7 +55,7 @@ in
 
         "type:keyboard" = {
           xkb_layout = "us,ru";
-          xkb_options = "grp:alt_space_toggle,grp_led:caps,ctrl:swapcaps";
+          xkb_options = "grp:alt_space_toggle,grp_led:caps,ctrl:nocaps";
         };
 
         "1102:4639:DELL081C:00_044E:121F_Mouse" = {
